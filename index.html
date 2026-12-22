@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11102b"><link rel="manifest" href="manifest.webmanifest">
+<title>Friendship Kingdom V5 — Happy Owner Edition</title>
+<style>
+:root{--gold:#f6d27b;--violet:#9b7cff;--pink:#ff91c8;--glass:#ffffff12}
+*{box-sizing:border-box}body{margin:0;color:#fff;font-family:system-ui,Arial,sans-serif;background:radial-gradient(circle at 10% 5%,#45236d 0,transparent 35%),radial-gradient(circle at 90% 80%,#164a69 0,transparent 35%),linear-gradient(135deg,#08091c,#1c1034 55%,#071b2c);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.24;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:38px 38px;animation:sky 35s linear infinite}@keyframes sky{to{background-position:240px 180px}}
+header{text-align:center;padding:28px 14px 15px}.crown{font-size:42px;animation:float 3s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px) rotate(6deg)}}
+h1{margin:4px 0;color:var(--gold);font-size:clamp(26px,7vw,44px);text-shadow:0 0 25px #f6d27b66}.subtitle{color:#d9d2eb}
+main{width:min(1000px,93%);margin:auto;position:relative}.panel{background:var(--glass);border:1px solid #ffffff25;border-radius:20px;padding:18px;margin:15px 0;backdrop-filter:blur(12px);box-shadow:0 12px 35px #0004}
+h2{margin:0 0 12px;color:var(--gold);font-size:21px}.muted{color:#c9c3d9}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:11px}
+.card{padding:14px;border:1px solid #ffffff22;border-radius:16px;background:linear-gradient(145deg,#ffffff17,#ffffff08);text-align:center}.avatar{font-size:29px}.card strong{display:block;margin:5px}.tag{font-size:12px;color:#d2c8ec}
+button{padding:10px 14px;border:0;border-radius:11px;background:linear-gradient(110deg,var(--gold),#e9a8db);color:#24162e;font-weight:750;cursor:pointer;margin:4px}button:hover{filter:brightness(1.12);transform:translateY(-1px)}button.alt{background:#ffffff16;color:white;border:1px solid #ffffff35}
+input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ffffff35;border-radius:10px;background:#0b0b20;color:white;font:inherit}textarea{min-height:72px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}.hidden{display:none!important}.result{padding:13px;border-radius:13px;background:#07091c99;margin-top:10px;line-height:1.5;overflow-wrap:anywhere}
+.pill{display:inline-block;border:1px solid #ffffff30;border-radius:30px;padding:5px 10px;margin:3px;color:var(--gold);font-size:12px}.footer{text-align:center;color:#aaa;padding:24px;font-size:12px}
+.notice{font-size:13px;color:#f2dca4}.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}.tabs button{flex:1}
+</style></head>
+<body>
+<header><div class="crown">👑</div><h1>FRIENDSHIP KINGDOM</h1><div class="subtitle">V5 • Happy Owner Edition • Dosti ka Royal Adda</div></header>
+<main>
+<section class="panel" id="welcome"><h2>🏰 Kingdom mein welcome!</h2><p class="muted">Yeh humari gang ki apni digital duniya hai — games, yaadein, awards aur royal masti!</p><span class="pill">11 Royal Friends</span><span class="pill">Owner: Happy</span><span class="pill">Hinglish Edition</span><div class="row"><button onclick="openArcade()">🎮 Arcade kholo</button><button class="alt" onclick="openOwner()">🔐 Owner Panel</button></div></section>
+<section class="panel"><h2>🤝 Apni Royal Team</h2><div class="grid" id="friendGrid"></div></section>
+<section class="panel" id="arcade"><h2>🎮 Kingdom Arcade</h2><div class="row">
+<button onclick="runMission()">🎯 Secret Mission</button><button onclick="runQuiz()">🧠 Friendship Quiz</button><button onclick="runChest()">🎁 Mystery Chest</button><button onclick="runWish()">🌠 Star Wish</button><button onclick="runAward()">🏆 Royal Award</button><button onclick="runSpin()">🎡 Spin Wheel</button></div><div class="result" id="gameResult">Koi game choose karo aur masti shuru! ✨</div></section>
+<section class="panel"><h2>📸 Memory Wall</h2><p class="muted">Owner yahan memories add karega. Sab log unhe dekh sakte hain.</p><div id="memoryWall" class="result">Abhi koi memory nahi hai.</div></section>
+<section class="panel"><h2>🏆 Royal Leaderboard</h2><div id="leaderboard" class="result">Abhi points assign nahi hue.</div></section>
+<section class="panel hidden" id="ownerPanel"><h2>👑 Happy ka Owner Dashboard</h2><div id="ownerGate">
+<p class="muted" id="gateText">Owner Panel unlock karne ke liye password set ya enter karo.</p>
+<div id="setupBox"><input id="newPass" type="password" placeholder="Naya owner password (kam se kam 6 characters)"><input id="confirmPass" type="password" placeholder="Password dobara likho"><button onclick="setupPassword()">Password Set Karo</button></div>
+<div id="loginBox" class="hidden"><input id="loginPass" type="password" placeholder="Happy ka owner password"><button onclick="login()">Unlock Owner Panel</button></div>
+<div class="notice">Note: Yeh single-browser demo lock hai. Website file ya browser storage ka access rakhne wala ise bypass kar sakta hai. Real online security ke liye server login zaroori hoga.</div>
+</div>
+<div id="dashboard" class="hidden">
+<div class="tabs"><button onclick="showTab('friendsTab')">Friends</button><button onclick="showTab('memoryTab')">Memories</button><button onclick="showTab('pointsTab')">Points & Awards</button><button onclick="showTab('settingsTab')">Settings</button></div>
+<div id="friendsTab"><h3>Friend Profiles</h3><div class="row"><input id="friendName" placeholder="Naye dost ka naam"><button onclick="addFriend()">Dost Add Karo</button></div><div id="manageFriends" class="result"></div></div>
+<div id="memoryTab" class="hidden"><h3>Memory add karo</h3><input id="memoryTitle" placeholder="Memory ka title"><textarea id="memoryBody" placeholder="Yaad yahan likho..."></textarea><button onclick="addMemory()">Memory Publish Karo</button><div id="manageMemories" class="result"></div></div>
+<div id="pointsTab" class="hidden"><h3>Points & Royal Awards</h3><select id="pointFriend"></select><div class="row"><input id="pointValue" type="number" placeholder="Points (e.g. 10)"><input id="awardName" placeholder="Award (optional)"></div><button onclick="givePoints()">Points/Award Do</button><div id="managePoints" class="result"></div></div>
+<div id="settingsTab" class="hidden"><h3>Kingdom Settings</h3><button class="alt" onclick="changeTheme()">Theme Change Karo</button><button class="alt" onclick="logout()">Owner Logout</button><button class="alt" onclick="exportData()">Kingdom Backup Download</button><p class="notice">Abhi data isi device/browser mein save hota hai. Backup regularly download karo. Multi-phone cloud sync activate karne ke liye backend setup zaroori hai.</p></div>
+</div></section>
+</main><div class="footer">Made for the gang • Founder & Owner: Happy • V5 Offline-ready</div>
+<script>
+const defaults=["Anand","Adhist","Ansh","Amit","Alok","Prince","Sourav","Imran","Shivam","Suraj","Ahem"];
+const emojis=["🦁","⚡","🛡️","🔥","🌟","👑","🐯","🚀","🎯","🌙","💎"];
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem("fk4_"+k))??d}catch(e){return d}};
+const put=(k,v)=>localStorage.setItem("fk4_"+k,JSON.stringify(v));
+let friends=get("friends",defaults.map((name,i)=>({name,points:0,awards:[]})));
+let memories=get("memories",[]);let ownerUnlocked=false;
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function saveAll(){put("friends",friends);put("memories",memories);render()}
+function render(){document.getElementById("friendGrid").innerHTML=friends.map((f,i)=>`<div class="card"><div class="avatar">${emojis[i%emojis.length]}</div><strong>${safe(f.name)}</strong><div class="tag">${f.points||0} Friendship Points</div></div>`).join("");
+document.getElementById("memoryWall").innerHTML=memories.length?memories.map(m=>`<p>💌 <b>${safe(m.title)}</b><br>${safe(m.body)}</p>`).join(""):"Abhi koi memory nahi hai.";
+let sorted=[...friends].sort((a,b)=>(b.points||0)-(a.points||0));document.getElementById("leaderboard").innerHTML=sorted.map((f,i)=>`${["🥇","🥈","🥉"][i]||"⭐"} ${safe(f.name)} — ${f.points||0} points ${f.awards?.length? "• "+f.awards.map(safe).join(", "):""}`).join("<br>");
+if(ownerUnlocked)renderAdmin()}
+function openArcade(){document.getElementById("arcade").scrollIntoView({behavior:"smooth"})}
+function openOwner(){document.getElementById("ownerPanel").classList.remove("hidden");document.getElementById("ownerPanel").scrollIntoView({behavior:"smooth"});let exists=!!localStorage.getItem("fk4_owner_hash");document.getElementById("setupBox").classList.toggle("hidden",exists);document.getElementById("loginBox").classList.toggle("hidden",!exists)}
+async function hash(s){let b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function setupPassword(){let p=document.getElementById("newPass").value,c=document.getElementById("confirmPass").value;if(p.length<6){alert("Password kam se kam 6 characters ka rakho.");return}if(p!==c){alert("Dono passwords match nahi kar rahe.");return}localStorage.setItem("fk4_owner_hash",await hash(p));document.getElementById("setupBox").classList.add("hidden");document.getElementById("loginBox").classList.remove("hidden");document.getElementById("gateText").textContent="Password set ho gaya! Ab login karo."}
+async function login(){let p=document.getElementById("loginPass").value;if(await hash(p)!==localStorage.getItem("fk4_owner_hash")){alert("Password sahi nahi hai.");return}ownerUnlocked=true;document.getElementById("ownerGate").classList.add("hidden");document.getElementById("dashboard").classList.remove("hidden");renderAdmin()}
+function logout(){ownerUnlocked=false;document.getElementById("ownerGate").classList.remove("hidden");document.getElementById("dashboard").classList.add("hidden");document.getElementById("loginPass").value=""}
+function showTab(id){["friendsTab","memoryTab","pointsTab","settingsTab"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id))}
+function renderAdmin(){document.getElementById("manageFriends").innerHTML=friends.map((f,i)=>`<div>${safe(f.name)} <button class="alt" onclick="removeFriend(${i})">Remove</button></div>`).join("");document.getElementById("manageMemories").innerHTML=memories.map((m,i)=>`<div>${safe(m.title)} <button class="alt" onclick="removeMemory(${i})">Delete</button></div>`).join("")||"No memories yet.";document.getElementById("pointFriend").innerHTML=friends.map((f,i)=>`<option value="${i}">${safe(f.name)}</option>`).join("");document.getElementById("managePoints").innerHTML=friends.map(f=>`${safe(f.name)}: ${f.points||0} points`).join("<br>")}
+function addFriend(){let n=document.getElementById("friendName").value.trim();if(!n)return;friends.push({name:n,points:0,awards:[]});document.getElementById("friendName").value="";saveAll()}
+function removeFriend(i){if(confirm(friends[i].name+" ko Kingdom se remove karna hai?")){friends.splice(i,1);saveAll()}}
+function addMemory(){let title=document.getElementById("memoryTitle").value.trim(),body=document.getElementById("memoryBody").value.trim();if(!title||!body){alert("Title aur memory dono likho.");return}memories.unshift({title,body,date:new Date().toLocaleDateString()});document.getElementById("memoryTitle").value="";document.getElementById("memoryBody").value="";saveAll()}
+function removeMemory(i){memories.splice(i,1);saveAll()}
+function givePoints(){let i=+document.getElementById("pointFriend").value,p=Number(document.getElementById("pointValue").value)||0,a=document.getElementById("awardName").value.trim();friends[i].points=(friends[i].points||0)+p;if(a){friends[i].awards=friends[i].awards||[];friends[i].awards.push(a)}document.getElementById("pointValue").value="";document.getElementById("awardName").value="";saveAll()}
+function exportData(){let blob=new Blob([JSON.stringify({friends,memories},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="friendship-kingdom-backup.json";a.click();URL.revokeObjectURL(a.href)}
+function changeTheme(){document.body.style.filter=document.body.style.filter?"":"hue-rotate(55deg)"}
+const missions=["Group mein kisi ek dost ki tareef karo!","Sabko ek funny memory yaad dilao!","Kisi dost ko thank-you bolo!","Group ke liye naya nickname socho!","Aaj kisi dost ki help karo!"];
+const awards=["Kindness Crown 👑","Masti Master 😂","Loyal Dost Medal 🛡️","Memory Maker 📸","Kingdom Star 🌟"];
+function showGame(s){document.getElementById("gameResult").innerHTML=s}
+function runMission(){showGame("🎯 <b>Secret Mission!</b><br>"+missions[Math.floor(Math.random()*missions.length)])}
+function runQuiz(){let q=["Group mein sabse funny kaun hai?","Emergency mein kisko call karoge?","Sabse adventurous dost kaun hai?"][Math.floor(Math.random()*3)];showGame("🧠 "+q+"<select id='quizChoice'>"+friends.map(f=>`<option>${safe(f.name)}</option>`).join("")+"</select><button onclick=\"showGame('Answer locked: '+document.getElementById('quizChoice').value+' 😄')\">Lock Answer</button>")}
+function runChest(){showGame("🎁 Mystery Chest: "+["Friendship points +100!","Aaj tum VIP ho! 👑","Group selfie challenge! 📸","Friendship level: LEGENDARY!"][Math.floor(Math.random()*4)])}
+function runWish(){showGame("🌠 "+["Tumhari dosti hamesha strong rahe!","Sabke dreams poore hon!","Gang ki memories forever!"][Math.floor(Math.random()*3)])}
+function runAward(){showGame("🏆 Aaj ka award: "+awards[Math.floor(Math.random()*awards.length)])}
+function runSpin(){showGame("🎡 Wheel ne choose kiya: <b>"+(friends[Math.floor(Math.random()*friends.length)]?.name||"Happy")+"</b>!")}
+render();
+
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}
+</script></body></html>
